@@ -6,3 +6,15 @@ node_modules
 /public/build
 .env
 .vercel
+
+/private/
+
+.env.*
+!.env.example
+
+/dist/
+/artifacts/
+
+# Local review reports and editor state are not publication content.
+/PHASE_*_REPORT.md
+/.vscode/

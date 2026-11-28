@@ -1,186 +1,48 @@
-# 🎓 Vraj Kothari - Portfolio Website
+# Vraj Kothari portfolio
 
-A modern, personal portfolio built with Remix, React, and Tailwind CSS showcasing my journey as a Computer Science student at Georgia Tech and Software Engineering Intern at Shopify.
+Remix 2, React 18, TypeScript, Tailwind 3, Vite 6, and Express. Seven routes: Home, About, Education, Experience, Projects, Personal, Resume.
 
-## 👋 About Me
+## Local development
 
-I'm Vraj Kothari, a Computer Science student at Georgia Institute of Technology pursuing a BS/MS degree with a concentration in Artificial Intelligence. Currently working as a Software Engineering Intern at Shopify on the Growth R&D - CX team.
+Use Node 22 and npm. Run `npm ci`, then `npm run dev` (port 3000). Run `npm run typecheck` and `npm run lint` before `npm run build`. Preview the completed production build with `npm run start`; use `PORT=3001 npm run start` for a separate port. Restart production after rebuilding.
 
-## 🚀 Quick Start
+Development uses Remix SSR. Production uses the prerendered static Vercel artifact described below; no deployment has been performed.
 
-### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn
+## Content and publication
 
-### Installation & Running
+Experience and skills live in `app/data/portfolio.ts`; projects in `app/data/projects.ts`; optional personal images in `app/data/personal.ts`. Add only approved assets and verified links.
 
-```bash
-# Install dependencies
-npm install
-# or
-yarn install
+`app/data/resumes.ts` gates PDF links using explicit approval and a public URL. Private source/review files stay ignored. The owner explicitly approved the two unchanged original resumes, including their existing contents. Only their named public copies are allowed by SHA-256 in `config/approved-resumes.json`; other private files must never enter public assets. Removing a file from the working tree does not remove Git history.
 
-# Start development server
-npm run dev
-# or
-yarn dev
+
+## Production build and deployment
+
+Recommended: prerender all seven routes and deploy static files to Vercel Hobby. SSR remains available for development/reference; no server function is needed for this informational site.
+
+```sh
+npm ci
+npm run typecheck
+npm run lint
+npm run build:static
+npm test
+npm run preview:static
 ```
 
-Visit **http://localhost:3000** to see your portfolio!
+Preview serves `dist` on port 3002. The build also prepares `.vercel/output/static` and `.vercel/output/config.json` with explicit routes, a real 404, hashed CSP, and security headers. `vercel.json` selects `npm ci` and `npm run build:static`. Do not configure this as the Vite SPA preset or add a catch-all redirect to the homepage.
 
-## 📄 Pages
+Set build-time `VITE_SITE_URL` to the approved HTTPS origin once the hosting URL is known. Set `VITE_INDEXABLE=true` only for approved production builds; leave it unset/false for previews. Without an origin, canonical/social URL fields are omitted, the sitemap is empty, and robots/meta/HTTP headers block indexing. These variables are public configuration, never secrets. Rebuild when changing them. No runtime environment variables are needed for static hosting.
 
-- **Homepage** (`/`) - Hero section with introduction and quick stats
-- **About** (`/about`) - Bio, technical skills, and extracurriculars
-- **Education** (`/education`) - Academic background at Georgia Tech
-- **Experience** (`/experience`) - Internship experiences (Shopify, URBN, CBORD, Snap)
-- **Projects** (`/projects`) - Showcase of ML, robotics, and full-stack projects
-- **Resume** (`/resume`) - Complete CV with download option
+`npm run build` / `npm run start` retain the existing SSR workflow. New page loaders, mutations, Single Fetch or lazy server route discovery require a fresh architecture review; the static builder rejects them. Static content, including the footer year, refreshes on rebuild.
 
-## ✏️ Customization Guide
+## Reproducible browser and performance checks
 
-### Adding Your Resume PDF
+Audit tools are development-only and are not application dependencies. Example temporary installation:
 
-1. Export your resume as PDF
-2. Save it as `public/resume.pdf`
-3. The download button in `app/routes/resume.tsx` already has the code ready (just uncomment it!)
-
-### Updating Projects
-
-Edit `app/routes/projects.tsx` and update the `projects` array:
-
-```tsx
-{
-  title: 'Your Project Name',
-  category: 'Machine Learning', // or 'Full Stack', 'Robotics', etc.
-  description: 'Project description',
-  image: '🚀', // Emoji or update to use real images
-  technologies: ['Python', 'TensorFlow', 'etc'],
-  features: ['Feature 1', 'Feature 2'],
-  // ... more fields
-}
+```sh
+npm install --prefix /tmp/portfolio-audit --no-audit --no-fund playwright-core@1.56.1 @axe-core/playwright@4.10.2 lighthouse@12.8.2
+AUDIT_TOOLS_PATH=/tmp/portfolio-audit node scripts/regression.mjs http://localhost:3002
+AUDIT_TOOLS_PATH=/tmp/portfolio-audit node scripts/contact-regression.mjs http://localhost:3002
+AUDIT_TOOLS_PATH=/tmp/portfolio-audit node scripts/performance.mjs http://localhost:3002
 ```
 
-### Adding Real Project Images
-
-Replace emoji placeholders with actual images:
-
-1. Add images to `public/images/projects/`
-2. Update the image field: `image: '/images/projects/my-project.png'`
-3. Modify the display code to use `<img>` instead of emoji
-
-### Updating Experience
-
-Your internships are already added! To update or add new ones, edit `app/routes/experience.tsx`.
-
-### Color Scheme
-
-The site uses a blue → purple gradient theme. Colors are defined with Tailwind classes:
-- Primary: `blue-600`, `purple-600`, `pink-600`
-- To change: Replace these classes throughout the files
-
-## 🛠️ Tech Stack
-
-- **Framework**: Remix (React meta-framework with SSR)
-- **Styling**: Tailwind CSS
-- **Language**: TypeScript
-- **Server**: Express.js
-- **Build Tool**: Vite
-
-## 📊 Your Stats
-
-- 🎓 GPA: 3.59 (Dean's List)
-- 💼 4 Internships at major companies
-- 🧠 Machine Learning projects with 96% accuracy
-- 🏆 2nd place in URBN Hackathon
-
-## 🎯 Your Projects
-
-1. **Machine Learning Brain Tumor Detection** - 96% accuracy using CNN, SVM, Random Forest
-2. **Automotive LiDAR System** - VIP project for autonomous vehicles
-3. **AI Checkout Assistant** - 2nd place hackathon winner using LLMs
-4. **Dungeon Crawler Game** - Led team of 5 developers
-5. **Dynamic Payments System** - Production feature at URBN
-6. **AWS Photo Validation** - 50% efficiency improvement
-
-## 📱 Contact
-
-- **Email**: vrjkothari22@gmail.com
-- **Phone**: (267) 707-8448
-- **LinkedIn**: [linkedin.com/in/vraj-kothari](https://linkedin.com/in/vraj-kothari)
-- **GitHub**: [github.com/vrajkothari](https://github.com/vrajkothari)
-
-## 🚀 Deployment
-
-Deploy to:
-
-### Vercel (Recommended)
-```bash
-npm install -g vercel
-vercel
-```
-
-### Netlify
-1. Connect your Git repository
-2. Build command: `npm run build`
-3. Publish directory: `build`
-
-### Fly.io
-```bash
-fly launch
-fly deploy
-```
-
-## 📝 Next Steps
-
-1. ✅ Add your actual resume PDF to `public/resume.pdf`
-2. ✅ Replace emoji placeholders with real project screenshots
-3. ✅ Add a custom domain
-4. ✅ Set up Google Analytics (optional)
-5. ✅ Add a blog section (optional)
-6. ✅ Implement dark mode (optional)
-
-## 🎨 Features
-
-- ✨ Modern gradient design
-- 📱 Fully responsive
-- ⚡ Server-side rendering (SSR)
-- 🎯 SEO optimized
-- 💨 Fast page transitions
-- 🎭 Smooth animations
-- 🔒 Type-safe with TypeScript
-
-## 🏫 Georgia Tech Specific
-
-Your coursework includes:
-- Analysis of Algorithms
-- Machine Learning & AI
-- Robotics
-- Computer Organization
-- UI/UX Design
-- And more!
-
-Extracurriculars:
-- VIP (Vertically Integrated Projects)
-- GT Climbing Club
-- Drones and Experimental Flight Club
-- DramaTech@GT
-
-## 💡 Tips
-
-- Keep your projects section updated as you complete new work
-- Add blog posts about your learning journey (future enhancement)
-- Share your portfolio link on LinkedIn and GitHub
-- Use this as a living document of your career progress
-
-## 📚 Resources
-
-- [Remix Documentation](https://remix.run/docs)
-- [Tailwind CSS Docs](https://tailwindcss.com/docs)
-- [TypeScript Handbook](https://www.typescriptlang.org/docs)
-
----
-
-Built with ❤️ by Vraj Kothari using Remix and React.
-
-**Good luck with your job search and MS program!** 🎉
+The default Chrome executable is the installed macOS Google Chrome; set `CHROME_PATH` on other platforms. For genuine Firefox/WebKit engine tests, install those engines using the temporary playwright-core CLI, then set `TEST_BROWSER=firefox` or `TEST_BROWSER=webkit` and the corresponding `PLAYWRIGHT_BROWSERS_PATH`. WebKit link-tab testing uses Option-Tab to match macOS link focus policy. Results and screenshots go to ignored `artifacts/`. Run performance checks without other browser workloads.

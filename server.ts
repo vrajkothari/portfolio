@@ -1,4 +1,5 @@
 import { createRequestHandler } from '@remix-run/express';
+import type { ServerBuild } from '@remix-run/node';
 import compression from 'compression';
 import express from 'express';
 import morgan from 'morgan';
@@ -29,10 +30,8 @@ if (viteDevServer) {
       maxAge: '1y',
     })
   );
+  app.use(express.static('build/client', { maxAge: '1h' }));
 }
-
-// Remix fingerprints its assets so we can cache forever.
-app.use('/build', express.static('public/build', { immutable: true, maxAge: '1y' }));
 
 // Everything else (like favicon.ico) is cached for an hour. You may want to be
 // more aggressive with this caching.
@@ -40,12 +39,14 @@ app.use(express.static('public', { maxAge: '1h' }));
 
 app.use(morgan('tiny'));
 
+// Vite generates this module at build time; it is not part of the source tree.
+const serverBuildPath = './build/server/index.js';
+
 app.use(
   createRequestHandler({
     build: viteDevServer
-      ? () => viteDevServer.ssrLoadModule('virtual:remix/server-build')
-      : // @ts-expect-error - this is a valid path
-        await import('./build/server/index.js'),
+      ? () => viteDevServer.ssrLoadModule('virtual:remix/server-build') as Promise<ServerBuild>
+      : ((await import(serverBuildPath)) as ServerBuild),
     getLoadContext: (_, res) => {
       return { i18n: res.locals.i18n };
     },
