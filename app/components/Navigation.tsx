@@ -45,7 +45,11 @@ export default function Navigation() {
     <header ref={header} className="site-header">
       <nav className="page-container nav-layout" aria-label="Main navigation">
         <NavLink to="/" className="brand" onClick={() => setOpen(false)}>
-          Vraj Kothari<span>Computer Science · Georgia Tech</span>
+          Vraj Kothari
+          <span className="brand-mark" aria-hidden="true">
+            {' '}
+            /{' '}
+          </span>
         </NavLink>
         <button
           ref={toggle}

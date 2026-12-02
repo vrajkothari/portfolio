@@ -7,7 +7,7 @@ import styles from './css/index.css?url';
 
 export function links() {
   return [
-    { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' },
+    { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
     {
       rel: 'stylesheet',
       href: styles,
@@ -36,35 +36,27 @@ export default function App() {
           <Outlet />
         </main>
 
-        {/* Footer */}
-        <footer className="bg-slate-950 text-slate-400 py-12 mt-20 border-t border-slate-800">
-          <div className="max-w-6xl mx-auto px-6 text-center">
-            <div className="flex flex-wrap justify-center gap-6 mb-6">
-              <a
-                href="https://github.com/vrajkothari"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-cyan-400 transition-colors"
-              >
-                GitHub
-              </a>
+        <footer className="site-footer">
+          <div className="page-container footer-layout">
+            <div>
+              <p className="footer-name">Vraj Kothari</p>
+              <p className="meta-text">Software engineering & applied AI</p>
+            </div>
+            <div className="footer-links">
+              <a href="mailto:vrjkothari22@gmail.com">Email</a>
               <a
                 href="https://linkedin.com/in/vraj-kothari"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-cyan-400 transition-colors"
               >
                 LinkedIn
               </a>
-              <a
-                href="mailto:vrjkothari22@gmail.com"
-                className="hover:text-cyan-400 transition-colors"
-              >
-                Email
+              <a href="https://github.com/vrajkothari" target="_blank" rel="noopener noreferrer">
+                GitHub
               </a>
             </div>
-            <p className="text-sm">
-              © {import.meta.env.VITE_BUILD_YEAR} Vraj Kothari. Built with Remix & React.
+            <p className="meta-text footer-copyright">
+              © {import.meta.env.VITE_BUILD_YEAR} Vraj Kothari
             </p>
           </div>
         </footer>

@@ -5,13 +5,13 @@ export default function ResumeDownloads({
   variants?: ResumeVariant[];
 }) {
   return (
-    <section className="grid md:grid-cols-2 gap-5 mb-10" aria-label="PDF resumes">
+    <section className="resume-downloads" aria-label="PDF resumes">
       {variants.map((v) => (
-        <article key={v.id} className="surface p-6">
+        <article key={v.id} className="resume-download">
           <p className="eyebrow">{v.primary ? 'Primary' : 'Alternative'}</p>
           <h2 className="text-xl mb-3">{v.title}</h2>
-          <p className="text-slate-300 mb-4">{v.description}</p>
-          <p className="text-sm text-slate-400 mb-4">PDF · 1 page</p>
+          <p className="text-neutral-300 mb-4">{v.description}</p>
+          <p className="text-sm text-neutral-400 mb-4">PDF · 1 page</p>
           {v.approved && v.publicUrl && /^\/resumes\/[a-zA-Z0-9_-]+\.pdf$/.test(v.publicUrl) ? (
             <div className="flex flex-wrap gap-3">
               <a

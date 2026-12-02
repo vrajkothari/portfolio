@@ -91,10 +91,10 @@ export default function ContactModal() {
             Close
           </button>
         </div>
-        <p id="contact-invitation" className="text-slate-300 mb-6">
+        <p id="contact-invitation" className="text-neutral-300 mb-6">
           Have an opportunity, project, or collaboration in mind? I’d love to hear from you.
         </p>
-        <label htmlFor="contact-email" className="block text-sm text-slate-300 mb-2">
+        <label htmlFor="contact-email" className="block text-sm text-neutral-300 mb-2">
           Email address
         </label>
         <div className="flex flex-wrap gap-3">
@@ -111,7 +111,7 @@ export default function ContactModal() {
             Copy email
           </button>
         </div>
-        <p className="text-cyan-300 text-sm min-h-8 mt-2" role="status" aria-live="polite">
+        <p className="text-neutral-200 text-sm min-h-8 mt-2" role="status" aria-live="polite">
           {status}
         </p>
         <div className="flex flex-wrap gap-3 mt-3">
@@ -135,12 +135,12 @@ export default function ContactModal() {
             GitHub
           </a>
         </div>
-        <p className="text-slate-400 text-sm mt-5">
+        <p className="text-neutral-400 text-sm mt-5">
           No email app? Copy the address and use it in your preferred email service.
         </p>
       </dialog>
       <noscript>
-        <p className="text-slate-300">
+        <p className="text-neutral-300">
           Email: vrjkothari22@gmail.com · <a href="mailto:vrjkothari22@gmail.com">Email Me</a>
         </p>
       </noscript>

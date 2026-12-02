@@ -18,3 +18,5 @@ node_modules
 # Local review reports and editor state are not publication content.
 /PHASE_*_REPORT.md
 /.vscode/
+
+/V2_REPORT.md
