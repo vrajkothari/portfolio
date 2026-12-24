@@ -7,20 +7,21 @@ export default function Index() {
   return (
     <div className="page-container home-page">
       <section className="home-intro">
-        <p className="eyebrow">Software engineering & applied AI</p>
-        <h1>
-          Vraj Kothari
-          <span>
-            Building across
-            <br />
-            software and AI.
-          </span>
-        </h1>
+        <p className="eyebrow">Hi, I’m</p>
+        <h1>Vraj Kothari.</h1>
+        <p className="intro-lead">
+          A software engineer drawn to applied AI and the systems behind it.
+        </p>
         <div className="intro-bottom">
-          <p>
-            Georgia Tech BS/MS Computer Science. Previously at Shopify, working across product
-            engineering, AI assistants, and AI/ML infrastructure.
-          </p>
+          <div className="intro-copy">
+            <p>
+              I study Computer Science in Georgia Tech’s BS/MS program. At Shopify, I worked across
+              product engineering, AI assistants, and AI/ML infrastructure.
+            </p>
+            <p className="intro-personal">
+              Away from the screen, you’ll usually find me climbing or lifting.
+            </p>
+          </div>
           <div className="intro-actions">
             <Link to="/resume" className="button-primary">
               View Resume
