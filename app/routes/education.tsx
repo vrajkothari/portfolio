@@ -19,7 +19,7 @@ export default function Education() {
       school: 'Georgia Institute of Technology',
       location: 'Atlanta, GA',
       period: 'December 2026',
-      gpa: '3.59',
+      gpa: '3.60',
       description:
         "Pursuing a comprehensive Computer Science education with a focus on Intelligence systems. Active member of Dean's List, demonstrating consistent academic excellence.",
       courses: [
@@ -37,7 +37,8 @@ export default function Education() {
       ],
       achievements: [
         "Dean's List",
-        'GPA: 3.59',
+        'Highest Honors',
+        'GPA: 3.60',
         'Member of VIP (Vertically Integrated Projects)',
         'GT Climbing Club Member',
         'Drones and Experimental Flight Club',
