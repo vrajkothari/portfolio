@@ -18,9 +18,7 @@ export default function Index() {
               I study Computer Science in Georgia Tech’s BS/MS program. At Shopify, I worked across
               product engineering, AI assistants, and AI/ML infrastructure.
             </p>
-            <p className="intro-personal">
-              Away from the screen, you’ll usually find me climbing.
-            </p>
+            <p className="intro-personal">Away from the screen, you’ll usually find me climbing.</p>
           </div>
           <div className="intro-actions">
             <Link to="/resume" className="button-primary">
