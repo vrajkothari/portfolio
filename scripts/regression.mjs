@@ -96,10 +96,10 @@ try {
       );
     }
     if (route === '/resume') {
-      assert.equal(await page.locator('a[download]').count(), 2);
+      assert.equal(await page.locator('a[download]').count(), 1);
       assert.equal(
-        await page.getByRole('region', { name: 'PDF resumes' }).locator('article').count(),
-        2
+        await page.getByRole('region', { name: 'PDF resume' }).locator('article').count(),
+        1
       );
     }
     await page.setViewportSize({ width: 1440, height: 900 });

@@ -12,7 +12,7 @@ Development uses Remix SSR. Production uses the prerendered static Vercel artifa
 
 Experience and skills live in `app/data/portfolio.ts`; projects in `app/data/projects.ts`; optional personal images in `app/data/personal.ts`. Add only approved assets and verified links.
 
-`app/data/resumes.ts` gates PDF links using explicit approval and a public URL. Private source/review files stay ignored. The owner explicitly approved the two unchanged original resumes, including their existing contents. Only their named public copies are allowed by SHA-256 in `config/approved-resumes.json`; other private files must never enter public assets. Removing a file from the working tree does not remove Git history.
+`app/data/resumes.ts` gates PDF links using explicit approval and a public URL. Private source/review files stay ignored. The owner approved the unchanged BS/MS original as the single public resume. The new-grad PDF has been removed from public assets. Only the named public resume copy is allowed by SHA-256 in `config/approved-resumes.json`; other private files must never enter public assets. Removing a file from the working tree does not remove Git history.
 
 
 ## Production build and deployment

@@ -668,19 +668,25 @@ main > .page-container {
 }
 .resume-downloads {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr;
   margin-bottom: 4rem;
 }
 .resume-download {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
   border: 1px solid var(--border);
   padding: 1.5rem;
 }
 .resume-download h2 {
   font-size: 1.35rem;
 }
-.resume-download .eyebrow {
-  margin-bottom: 0.75rem;
+.resume-download-copy {
+  max-width: 34rem;
+}
+.resume-download > .flex {
+  flex-shrink: 0;
 }
 .resume-download > p {
   font-size: 0.875rem;
@@ -750,6 +756,11 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 1023px) {
+  .resume-download {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
   .nav-layout {
     min-height: 68px;
   }
@@ -911,6 +922,9 @@ body:has(dialog[open]) {
     margin-bottom: 2.5rem;
   }
   .resume-download {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
     padding: 1.25rem;
   }
   .footer-layout {

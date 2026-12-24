@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ResumeDownloads from '../app/components/ResumeDownloads';
 const base = {
   id: 'bsms',
-  title: 'BS/MS resume',
+  title: 'My resume',
   description: 'Primary',
   primary: true,
   approved: false,
@@ -17,21 +17,11 @@ assert(
 );
 const html = renderToStaticMarkup(
   createElement(ResumeDownloads, {
-    variants: [
-      { ...base, approved: true },
-      {
-        ...base,
-        id: 'new-grad',
-        title: 'New-grad resume',
-        primary: false,
-        approved: true,
-        publicUrl: '/resumes/test-new-grad.pdf',
-      },
-    ],
+    variants: [{ ...base, approved: true }],
   })
 );
-assert.equal((html.match(/href=/g) || []).length, 4);
-assert.equal((html.match(/download="/g) || []).length, 2);
+assert.equal((html.match(/href=/g) || []).length, 2);
+assert.equal((html.match(/download="/g) || []).length, 1);
 assert(
   !renderToStaticMarkup(
     createElement(ResumeDownloads, {
@@ -39,4 +29,4 @@ assert(
     })
   ).includes('href=')
 );
-console.log('Resume approval, variant view/download and private-path rejection passed');
+console.log('Resume approval, single resume view/download and private-path rejection passed');

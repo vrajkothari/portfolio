@@ -19,7 +19,7 @@ export default function Index() {
               product engineering, AI assistants, and AI/ML infrastructure.
             </p>
             <p className="intro-personal">
-              Away from the screen, you’ll usually find me climbing or lifting.
+              Away from the screen, you’ll usually find me climbing.
             </p>
           </div>
           <div className="intro-actions">

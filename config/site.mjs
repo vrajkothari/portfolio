@@ -32,7 +32,7 @@ export const pages = {
   '/resume': {
     title: 'Resume | Vraj Kothari',
     description:
-      'Review Vraj Kothari’s education, software engineering experience, and technical skills. View or download the BS/MS and new-grad resumes.',
+      'Review Vraj Kothari’s education, software engineering experience, and technical skills. View or download my resume.',
   },
 };
 export function siteConfig(url, indexing) {

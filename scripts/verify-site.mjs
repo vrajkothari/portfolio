@@ -40,7 +40,7 @@ assert(config.routes[0].headers['Content-Security-Policy'].includes('sha256-'));
 console.log('Site configuration, default noindex artifact and Vercel static/404 headers passed');
 
 const approved = JSON.parse(await readFile('config/approved-resumes.json', 'utf8'));
-assert.equal(Object.keys(approved).length, 2);
+assert.equal(Object.keys(approved).length, 1);
 for (const root of ['public', 'dist', '.vercel/output/static']) {
   assert.deepEqual(
     (await readdir(root + '/resumes')).sort(),
@@ -57,4 +57,4 @@ for (const root of ['public', 'dist', '.vercel/output/static']) {
     );
   }
 }
-console.log('Both approved PDF checksums match public and deployment artifacts');
+console.log('Approved resume checksum match public and deployment artifacts');

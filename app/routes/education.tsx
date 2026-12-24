@@ -18,7 +18,7 @@ export default function Education() {
       concentration: 'Concentration in Intelligence',
       school: 'Georgia Institute of Technology',
       location: 'Atlanta, GA',
-      period: 'Expected December 2026',
+      period: 'December 2026',
       gpa: '3.59',
       description:
         "Pursuing a comprehensive Computer Science education with a focus on Intelligence systems. Active member of Dean's List, demonstrating consistent academic excellence.",
